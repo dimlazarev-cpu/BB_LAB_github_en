@@ -1,0 +1,45 @@
+name: selftest
+
+# Core and acceleration self-tests: runs on every push and PR.
+# Full BB(4) enumerations are not run in CI (too slow) — developers
+# rehearse them before a PR (see CONTRIBUTING.md).
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    name: ${{ matrix.os }} · py${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: pip install numba "numpy<2.6" pillow
+
+      - name: py_compile (syntax of all modules)
+        run: python -m py_compile BB_LAB_GUI.py BB_LAB_FIXED.py BB_LAB_FAST.py numba_probe.py
+
+      - name: Core self-test (without full BB(4) enumeration)
+        run: python BB_LAB_FIXED.py selftest --skip-bb4
+
+      - name: Accelerations self-test R1–R7 (without full BB(4) enumeration)
+        run: python BB_LAB_FAST.py --skip-enum4
+
+      - name: Console demo run of the champions
+        run: python BB_LAB_FIXED.py demo

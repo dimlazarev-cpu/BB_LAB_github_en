@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# numba JIT cache (machine-dependent, rebuilt automatically)
+*.nbi
+*.nbc
+
+# PyInstaller — build output
+build/
+dist/
+
+# user data created by the program on the fly
+favorites.tnf
+*.log
+*.csv
+
+# GUI exports (carpets/animations) — add manually to screenshots/
+# only if the shot should become part of the repository
+export_*.png
+export_*.gif
+export_*.mp4
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

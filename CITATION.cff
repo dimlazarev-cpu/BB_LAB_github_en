@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "BB_LAB — Busy Beaver Laboratory"
+message: >-
+  A Windows desktop laboratory for finding, verifying and
+  visualizing Turing machines in the Busy Beaver problem: TNF
+  enumeration, random machine hunting (numba JIT), "position ×
+  time" carpet rendering, GIF/MP4 animations and bbchallenge
+  holdout analysis.
+type: software
+authors:
+  - name: dimlazarev-cpu
+version: "6.0"
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/dimlazarev-cpu/busy-beaver-lab"  # replace USERNAME after creating the repository
+keywords:
+  - busy beaver
+  - turing machine
+  - tnf
+  - bbchallenge
+  - numba
+  - tkinter
+abstract: >-
+  BB_LAB finds record-setting machines ("busy beavers") among Turing
+  machines: exhaustive search over the canonical TNF tree
+  (BB(2)=15, BB(3)=1379, BB(4)=183983 halt), hunting for random
+  machines on a JIT core with proving cycle detectors, step-by-step
+  replay, carpet rendering with PNG/GIF/MP4 export and batch analysis
+  of "undecided" bbchallenge machines.
